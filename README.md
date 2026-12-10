@@ -16,7 +16,9 @@ want to reboot. Point ext4peek at the disk and copy the folder out.
   5    411.0 GiB  ext      Linux filesystem
   6     17.0 GiB  unknown  Linux swap
 
-> ext4peek ls disk0 /home/me/projects
+> ext4peek find disk0 /home/me --name .git --type d --maxdepth 3 --prune .git
+/home/me/projects/myrepo/.git
+
 > ext4peek cp disk0 /home/me/projects/myrepo C:\Users\me\Desktop\myrepo-linux
 using partition 5 (411.0 GiB)
 copied 214 files (3.1 MiB), 40 directories, 0 symlinks to C:\Users\me\Desktop\myrepo-linux in 0.4s
@@ -47,6 +49,7 @@ terminal (Run as administrator). Disk and partition images need nothing special.
 | `ext4peek parts DEVICE` | list partitions and detect what each holds (ext, NTFS, LUKS, LVM) |
 | `ext4peek info DEVICE` | label, size, features, last mount, whether it was cleanly unmounted |
 | `ext4peek ls DEVICE [PATH] [-l] [-a]` | list a directory |
+| `ext4peek find DEVICE [PATH] [--name GLOB] [--type f/d/l] [--maxdepth N] [--prune NAME]` | search by name, e.g. every git repo: `--name .git --type d --prune .git` |
 | `ext4peek cat DEVICE PATH` | write a file to standard output |
 | `ext4peek cp DEVICE SRC DEST` | copy a file or a whole tree out |
 
