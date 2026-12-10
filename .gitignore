@@ -1,0 +1,6 @@
+tests/fixtures/out/
+__pycache__/
+*.egg-info/
+build/
+dist/
+*.img
